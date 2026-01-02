@@ -1,0 +1,268 @@
+/* 🔹 Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #333;
+  padding: 10px 20px;
+}
+
+.navbar .logo img {
+  height: 40px;
+  border-radius: 8px;
+}
+
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar .nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar .nav-links li a:hover {
+  color: #000000;
+}
+
+.logout-btn {
+  background: #777;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #ff4444;
+}
+
+/* 🔹 Rekod Container */
+.records-container {
+  width: 80%;
+  margin: 30px auto;
+  padding: 20px;
+  background: linear-gradient(to right, #d4f1f4, #fef9d7);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.records-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.records-header h1 {
+  font-size: 28px;
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.student-icon img {
+  width: 120px;   /* sebelum ni 60px */
+  height: 150px;  /* tambah height untuk nisbah gambar pasport */
+  object-fit: cover; /* supaya gambar tak lari / pecah */
+  border-radius: 8px; /* opsyenal, kalau nak bucu melengkung */
+  border: 2px solid #ccc; /* opsyenal, bagi ala frame gambar */
+}
+
+
+.student-info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.student-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.status {
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 12px;
+}
+
+.status.returned {
+  background: #4CAF50;
+  color: white;
+}
+
+.status.pending {
+  background: #FF9800;
+  color: white;
+}
+
+.return-btn {
+  margin-top: 10px;
+  background: #2196F3;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.return-btn:hover {
+  background: #1769aa;
+}
+
+/* Dropdown utama */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Sub-dropdown */
+.sub-dropdown {
+  position: relative;
+}
+
+.sub-dropdown-content {
+  display: none;
+  position: absolute;
+  left: 100%; /* keluar ke kanan */
+  top: 0;
+  background-color: white;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.sub-dropdown:hover .sub-dropdown-content {
+  display: block;
+}
+
+/* Styling links */
+.nav-links li a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+}
+
+.nav-links li a:hover {
+  background-color: #eca5a5;
+}
+
+/* 🎨 Style untuk borang tambah rekod */
+/* 🎀 Container borang */
+.form-container {
+  max-width: 580px;
+  margin: 50px auto;
+  padding: 40px 35px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  font-family: "Poppins", sans-serif;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* 🌟 Animasi masuk */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+/* 🏷️ Label */
+.form-container label {
+  font-weight: 500;
+  display: block;
+  margin: 12px 0 6px;
+  color: #222;
+}
+
+/* 🎨 Input group */
+.input-group {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 16px;
+}
+
+.input-group input {
+  width: 100%;              /* ikut besar container */
+  box-sizing: border-box;    /* 🔹 elak overflow keluar */
+  padding: 14px 16px 14px 42px; /* 🔹 adjust padding kiri + atas bawah */
+  border: none;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.input-group input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(79, 172, 254, 0.5);
+}
+
+/* ✨ Button */
+.form-container button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  box-shadow: 0 6px 18px rgba(37, 117, 252, 0.4);
+  transition: 0.3s;
+}
+
+.form-container button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(37, 117, 252, 0.6);
+}
+
+

@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Neue', cursive;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a0e7e5, #ffd6a5);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 20%, transparent 20%) repeat;
+  background-size: 50px 50px;
+  z-index: -1;
+}
+
+.login-container {
+  position: relative;
+  width: 380px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: popUp 0.5s forwards;
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.school-logo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.school-logo img {
+  width: 60px; /* Kecilkan logo */
+  height: auto;
+}
+
+.student-icon img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.student-icon:hover img {
+  transform: scale(1.1);
+}
+
+.login-header h1 {
+  font-size: 32px;
+  color: #ff6f61;
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ffd6a5;
+  border-radius: 20px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: #fffbe6;
+}
+
+.input-group input:focus {
+  border-color: #ff6f61;
+  box-shadow: 0 0 5px #ff6f61;
+  outline: none;
+}
+
+.login-btn,
+.admin-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #ff6f61, #ffcc5c);
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover,
+.admin-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 111, 97, 0.5);
+}
+
+.forgot-password {
+  margin-top: 15px;
+}
+
+.forgot-password a {
+  color: #ff6f61;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+.forgot-password p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Tambahan khusus admin */
+.admin-menu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.logout-btn {
+  background: linear-gradient(90deg, #999, #555);
+}

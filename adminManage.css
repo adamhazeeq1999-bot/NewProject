@@ -1,0 +1,320 @@
+/* ======================================================
+   ORIGINAL STYLING - BACKGROUND + DASHBOARD
+   ====================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Neue', cursive; /* Keeping original font */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a0e7e5, #ffd6a5);
+    position: relative;
+    flex-direction: column; /* Allow top nav and main content to stack */
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 20%, transparent 20%) repeat;
+    background-size: 50px 50px;
+    z-index: -1;
+}
+
+/* ======================================================
+   🔹 NAVBAR STYLING
+   ====================================================== */
+.top-nav {
+    width: 100%;
+    background-color: #333;
+    color: #fff;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.top-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-logo {
+    height: 45px;
+    border-radius: 8px;
+}
+
+/* 🟢 Link style */
+.nav-links {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+}
+
+.nav-links a,
+.dropdown > a {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.dropdown > a:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(238, 9, 121, 0.4);
+}
+
+/* 🔽 Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #444;
+    border-radius: 10px;
+    margin-top: 8px;
+    min-width: 180px;
+    list-style: none;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.dropdown-content li a {
+    display: block;
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.dropdown-content li a:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: #fff;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* 🔴 Logout button */
+.top-nav-right .logout-btn {
+    padding: 8px 15px;
+    background: linear-gradient(90deg, #999, #555);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.top-nav-right .logout-btn:hover {
+    background: #ff4444;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.5);
+}
+
+/* ======================================================
+   DASHBOARD LAYOUT
+   ====================================================== */
+.dashboard-main-content {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 80vh;
+    min-height: 600px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    animation: popUp 0.5s forwards;
+    display: flex;
+    margin-top: 80px; /* Space for fixed nav */
+    overflow: hidden;
+}
+
+.dashboard-main-content .panel-header {
+    text-align: left;
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.dashboard-main-content .panel-header h1 {
+    font-size: 28px;
+    color: #ff6f61;
+    margin-bottom: 0;
+}
+
+.dashboard-panel {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.left-panel {
+    background-color: #f5f5f5;
+    border-right: 1px solid #eee;
+}
+
+.right-panel {
+    background-color: #fff;
+}
+
+/* ======================================================
+   INPUT STYLING
+   ====================================================== */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ffd6a5;
+    border-radius: 20px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #fffbe6;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6f61"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #ff6f61;
+    box-shadow: 0 0 5px #ff6f61;
+    outline: none;
+}
+
+/* ======================================================
+   DASHBOARD RIGHT PANEL SECTIONS
+   ====================================================== */
+.dashboard-section {
+    margin-bottom: 30px;
+}
+
+.dashboard-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.dashboard-section .section-icon {
+    color: #999;
+    font-size: 18px;
+}
+
+.section-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #555;
+}
+
+.section-item:last-child {
+    border-bottom: none;
+}
+
+.section-item-icon {
+    color: #999;
+    font-size: 16px;
+}
+
+.notification-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ff6f61;
+}
+
+/* ======================================================
+   RESPONSIVE
+   ====================================================== */
+@media (max-width: 768px) {
+    .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        position: static;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+    }
+
+    .nav-links a {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-main-content {
+        flex-direction: column;
+        height: auto;
+        margin-top: 20px;
+    }
+
+    .left-panel {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+/* ======================================================
+   ANIMATION
+   ====================================================== */
+@keyframes popUp {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
